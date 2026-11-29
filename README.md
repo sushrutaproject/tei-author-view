@@ -11,7 +11,9 @@ It works on its own, and alongside [TEI Scholar](https://github.com/sushrutaproj
 *Version 0.1.0, 28 November 2026. Specified by Dominik Wujastyk; the program was
 vibe-coded by Claude Opus 5.5 (Anthropic).*
 
-![image-20261128184030569](/home/dom/Dropbox/git-repositories/tei-author-view/media/image-20261128184030569.png)
+![The XML source (left) and the same verses in the Author view (right)](images/author-view-screenshot.png)
+
+*Left: the XML source of Suśrutasaṃhitā 4.17.35–40. Right: the same verses in the Author view.*
 
 ## Install
 
