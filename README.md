@@ -8,7 +8,7 @@ cannot be damaged, and the XML file keeps its own indentation and line breaks.
 
 It works on its own, and alongside [TEI Scholar](https://github.com/sushrutaproject/TEI-scholar-Codium-plugin).
 
-*Version 0.1.2, 29 November 2026. Specified by Dominik Wujastyk; the program was
+*Version 0.1.3, 29 November 2026. Specified by Dominik Wujastyk; the program was
 vibe-coded by Claude Opus 5.5 (Anthropic).*
 
 ![The XML source (left) and the same verses in the Author view (right)](images/author-view-screenshot.png)
@@ -18,7 +18,7 @@ vibe-coded by Claude Opus 5.5 (Anthropic).*
 ## Install
 
 **VSCodium:** in the **Extensions** view, search for **TEI Author View** and click
-**Install**. It comes from [Open VSX](https://open-vsx.org/extension/tei-scholar/tei-author-view),
+**Install**. It comes from [Open VSX](https://open-vsx.org/extension/wujastyk/tei-author-view),
 and VSCodium updates it automatically when a new version is published.
 
 **By hand (or in VS Code):** download the latest `tei-author-view-X.Y.Z.vsix` from

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 — 2026-11-29
+
+- Published on Open VSX under the publisher name `wujastyk`; the extension's
+  ID is now `wujastyk.tei-author-view`. If you installed the earlier
+  `tei-scholar.tei-author-view`, uninstall it and install this one.
+
 ## 0.1.2 — 2026-11-29
 
 - Icon: markup and page, split on the diagonal.
