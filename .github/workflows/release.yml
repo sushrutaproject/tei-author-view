@@ -67,8 +67,11 @@ jobs:
             echo "::warning::No OVSX_PAT secret: skipping Open VSX."
             exit 0
           fi
+          # ovsx 1.x sends the token only in a header; 0.10.x sends it the
+          # long-established way, which open-vsx.org certainly accepts.
+          OVSX="ovsx@0.10.12"
           ns=$(node -p "require('./package.json').publisher")
           if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://open-vsx.org/api/$ns")" = 404 ]; then
-            npx --yes ovsx create-namespace "$ns" -p "$OVSX_PAT"
+            npx --yes "$OVSX" create-namespace "$ns" -p "$OVSX_PAT"
           fi
-          npx --yes ovsx publish *.vsix -p "$OVSX_PAT"
+          npx --yes "$OVSX" publish *.vsix -p "$OVSX_PAT"
