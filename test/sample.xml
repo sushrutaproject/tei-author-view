@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Suśrutasaṃhitā, Uttaratantra 64 (sample)</title>
+            </titleStmt>
+            <publicationStmt>
+                <p>Test file for TEI Author View.</p>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Born digital.</p>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div xml:id="SS.6.64" type="adhyaya">
+                <head>Svastharakṣaṇīyādhyāyaḥ</head>
+                <lg xml:id="SS.6.64.1">
+                    <l> athātaḥ svastharakṣaṇīyaṃ vyākhyāsyāmaḥ ||1|| </l>
+                    <trailer xml:lang="en">[cf. 1938 ed. 6.64.1]</trailer>
+                </lg>
+
+                <lg xml:id="SS.6.64.2">
+                    <l/>
+                </lg>
+
+                <lg xml:id="SS.6.64.1.add">
+                    <l>
+                        <!-- SS.1.15.41 --> samadoṣaḥ samāgniś ca samadhātumalakriyaḥ
+                        |
+                        <caesura/>
+                        prasannātmendriyamanāḥ svastha ity abhidhīyate ||2||<anchor
+                            xml:id="SS.6.64.1.add-n1"/>
+                    </l>
+                    <trailer xml:lang="en">[cf. 1938 ed. 1.15.41]</trailer>
+                </lg>
+
+                <lg xml:id="SS.6.64.3cd">
+                    <l> tasya tad rakṣaṇaṃ vatsa cikitsāyāḥ paraṃ hitam | </l>
+                    <trailer xml:lang="en">[cf. 1938 ed. 6.64.3cd–4]</trailer>
+                </lg>
+                <lg xml:id="SS.6.64.4">
+                    <label xml:lang="en">cf. 1938 ed. 6.64.4</label>
+                    <l>yasmin yasmin ṛtau ye ye doṣāḥ kupyanti dehinām | <caesura/> teṣu teṣu pradātavyā rasās te te vijānatā &amp; co. ||4||</l>
+                </lg>
+            </div>
+        </body>
+    </text>
+    <standOff type="Note">
+        <note target="#SS.6.64.1.add-n1" xml:lang="en">This verse is borrowed from Sū. 15.41.</note>
+    </standOff>
+</TEI>

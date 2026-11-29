@@ -1,0 +1,16 @@
+# Changelog
+
+## 0.1.0 — 2026-11-28
+
+First version, specified by Dominik Wujastyk and vibe-coded by Claude Opus 5.5.
+
+- Author view for XML files: open beside the XML (`Ctrl+Alt+A`) or in its place
+  (**Reopen Editor With…**).
+- Rendering with CSS: built-in TEI stylesheet, plus your own files from the
+  `teiAuthor.stylesheets` setting or `<?xml-stylesheet type="text/css"?>`.
+- Click to see the element name (pop-up) and full path (bottom bar); cursor
+  kept in step with the XML editor.
+- Text editing written straight back into the XML; tags are protected.
+  Typeable empty slots for `<l/>`, `<p/>` etc.
+- Footnotes from TEI Scholar numbered, shown on hover, editable.
+- **Tags** button to show all start and end tags.

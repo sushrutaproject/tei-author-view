@@ -1,0 +1,249 @@
+{
+  "name": "tei-author-view",
+  "displayName": "TEI Author View",
+  "description": "A word-processor-like view of TEI/XML files, styled with CSS (like oXygen's Author mode). Edit the text while the tags stay safe; click anywhere to see the element path.",
+  "version": "0.1.0",
+  "publisher": "tei-scholar",
+  "license": "MIT",
+  "author": "Dominik Wujastyk",
+  "homepage": "https://github.com/sushrutaproject/tei-author-view",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sushrutaproject/tei-author-view"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "TEI",
+    "XML",
+    "author mode",
+    "WYSIWYG",
+    "CSS",
+    "Sanskrit",
+    "digital humanities"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "teiAuthor.editor",
+        "displayName": "TEI Author View",
+        "selector": [
+          {
+            "filenamePattern": "*.xml"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "teiAuthor.openToSide",
+        "title": "Open Author View to the Side",
+        "category": "TEI",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "teiAuthor.open",
+        "title": "Open Author View",
+        "category": "TEI",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "teiAuthor.showSource",
+        "title": "Show XML Source",
+        "category": "TEI",
+        "icon": "$(code)"
+      },
+      {
+        "command": "teiAuthor.toggleTags",
+        "title": "Show/Hide Tags in Author View",
+        "category": "TEI",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "teiAuthor.reloadStyles",
+        "title": "Reload Author View Stylesheets",
+        "category": "TEI",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "teiAuthor.openToSide",
+          "when": "editorLangId == xml && activeCustomEditorId != 'teiAuthor.editor'",
+          "group": "navigation"
+        },
+        {
+          "command": "teiAuthor.showSource",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "teiAuthor.toggleTags",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "teiAuthor.reloadStyles",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'",
+          "group": "navigation@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "teiAuthor.toggleTags",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'"
+        },
+        {
+          "command": "teiAuthor.reloadStyles",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'"
+        },
+        {
+          "command": "teiAuthor.showSource",
+          "when": "activeCustomEditorId == 'teiAuthor.editor'"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "teiAuthor.openToSide",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorLangId == xml && editorTextFocus"
+      },
+      {
+        "command": "teiAuthor.showSource",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "activeCustomEditorId == 'teiAuthor.editor'"
+      }
+    ],
+    "configuration": {
+      "title": "TEI Author View",
+      "properties": {
+        "teiAuthor.fontFamily": {
+          "type": "string",
+          "default": "'Gentium Plus', 'Charis SIL', 'Noto Serif', 'Noto Serif Devanagari', 'Sanskrit Text', serif",
+          "description": "Font for the Author view (a CSS font list). Put a Latin/IAST font first and a Devanagari font after it."
+        },
+        "teiAuthor.fontSize": {
+          "type": "number",
+          "default": 17,
+          "description": "Font size (px) in the Author view."
+        },
+        "teiAuthor.lineHeight": {
+          "type": "number",
+          "default": 1.6,
+          "description": "Line height in the Author view."
+        },
+        "teiAuthor.useDefaultStylesheet": {
+          "type": "boolean",
+          "default": true,
+          "description": "Style the document with the built-in TEI stylesheet. Your own stylesheets are added after it, so they override it."
+        },
+        "teiAuthor.stylesheets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Extra CSS files for the Author view, e.g. `~/tei/susruta.css`. Relative paths are taken from the XML file's folder. Selectors use the XML element names (`lg`, `l`, `caesura`, `[type=\"commentary\"]`…)."
+        },
+        "teiAuthor.useXmlStylesheetPI": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Also use a CSS file named in the document by `<?xml-stylesheet type=\"text/css\" href=\"…\"?>` (as oXygen does)."
+        },
+        "teiAuthor.showTags": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start with all tags shown as small markers (toggle with the toolbar button)."
+        },
+        "teiAuthor.popupOnClick": {
+          "type": "boolean",
+          "default": true,
+          "description": "Clicking in the text pops up the name of the element at that point."
+        },
+        "teiAuthor.syncCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep the cursor of an XML editor showing the same file in step with the Author view, and the other way round."
+        },
+        "teiAuthor.typeableEmptyElements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "l",
+            "p",
+            "head",
+            "trailer",
+            "note",
+            "label",
+            "seg",
+            "ab",
+            "item",
+            "cell",
+            "lem",
+            "rdg",
+            "quote",
+            "q",
+            "title",
+            "foreign",
+            "term",
+            "speaker",
+            "salute",
+            "signed",
+            "dateline",
+            "byline",
+            "author",
+            "editor",
+            "publisher",
+            "pubPlace",
+            "date",
+            "idno",
+            "name",
+            "persName",
+            "placeName",
+            "resp",
+            "unclear",
+            "supplied",
+            "add",
+            "sic",
+            "corr",
+            "orig",
+            "reg",
+            "hi",
+            "bibl",
+            "ref"
+          ],
+          "markdownDescription": "Self-closing elements (e.g. `<l/>`) that get a dotted box you can type into. When you type, `<l/>` becomes `<l>…</l>`. Milestones such as `caesura`, `lb`, `pb`, `anchor` are not listed and stay empty."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js --minify",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx test/xmltree.test.ts",
+    "package": "npm run typecheck && npm test && npm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "1.85",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,99 @@
+/* Chrome of the Author view (toolbar, path bar, pop-ups). The document itself
+   is styled by tei-default.css and the user's own stylesheets. */
+/* the HTML page's own <head>/<body> must not pick up TEI rules for head, body… */
+html > head { display: none !important; }
+html > body {
+  display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important;
+  font-size: 13px !important; font-weight: normal !important;
+  background: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+  font-family: var(--vscode-font-family);
+}
+/* VS Code gives every "body" element padding and its UI font; undo that
+   for TEI <body> (low specificity, so your stylesheets can still style it) */
+:where(#xa-doc) body { margin: 0; padding: 0; font: inherit; color: inherit; background: none; }
+
+#xa-bar {
+  display: flex;
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: 6px; align-items: center;
+  padding: 4px 10px;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  border-bottom: 1px solid var(--vscode-panel-border, #8884);
+  font-size: 12px;
+}
+#xa-bar button {
+  font: inherit; cursor: pointer; padding: 2px 8px; border-radius: 3px;
+  color: var(--vscode-button-secondaryForeground, inherit);
+  background: var(--vscode-button-secondaryBackground, #8882);
+  border: 1px solid transparent;
+}
+#xa-bar button.on { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+#xa-msg { margin-left: 8px; opacity: 0; transition: opacity .2s; color: var(--vscode-editorWarning-foreground, #c80); }
+#xa-msg.show { opacity: 1; }
+
+#xa-doc {
+  display: block;
+  padding: 16px 28px 60px;
+  outline: none;
+  max-width: 60em;
+  caret-color: var(--vscode-editorCursor-foreground, currentColor);
+}
+
+#xa-path {
+  display: block;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 3px 10px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--vscode-statusBar-background, #333);
+  color: var(--vscode-statusBar-foreground, #fff);
+  min-height: 1.4em;
+}
+.xa-crumb { cursor: pointer; }
+.xa-crumb:hover { text-decoration: underline; }
+.xa-crumb.last { font-weight: bold; }
+.xa-attrs { opacity: .75; }
+
+#xa-pop {
+  display: block;
+  position: absolute; z-index: 10; pointer-events: none;
+  padding: 2px 8px; border-radius: 4px; font-size: 12px; font-family: var(--vscode-editor-font-family, monospace);
+  background: var(--vscode-editorHoverWidget-background, #ffe);
+  color: var(--vscode-editorHoverWidget-foreground, #000);
+  border: 1px solid var(--vscode-editorHoverWidget-border, #999);
+  box-shadow: 0 2px 6px #0004; max-width: 40em; white-space: normal;
+}
+#xa-pop.note { font-family: var(--vscode-font-family); font-size: 13px; }
+#xa-hl {
+  display: block;
+  position: absolute; z-index: 1; pointer-events: none;
+  border: 1px dashed var(--vscode-focusBorder, #39f); border-radius: 3px;
+}
+
+/* empty slots such as <l/> that can be typed into */
+.xa-ph {
+  display: inline-block; min-width: 6em; min-height: 1em;
+  border-bottom: 1px dotted var(--vscode-descriptionForeground, #888);
+}
+.xa-comment, .xa-cdata {
+  font-family: var(--vscode-font-family); font-size: .75em; font-style: normal;
+  color: var(--vscode-descriptionForeground, #777);
+  background: var(--vscode-textBlockQuote-background, #8881);
+  border-radius: 3px; padding: 0 4px; margin: 0 2px; user-select: none;
+}
+.xa-comment::before { content: "▸ "; } .xa-comment::after { content: " ◂"; }
+
+/* "Tags" mode: every element shows its start and end tag */
+body.xa-tags #xa-doc [data-xa-n]::before,
+body.xa-tags #xa-doc [data-xa-n]::after {
+  font-family: var(--vscode-font-family); font-size: 11px; font-style: normal; font-weight: normal;
+  letter-spacing: 0; text-transform: none; vertical-align: baseline;
+  color: var(--vscode-descriptionForeground, #777);
+  background: var(--vscode-textBlockQuote-background, #8881);
+  border-radius: 3px; padding: 0 3px; margin: 0 1px; float: none; position: static; display: inline;
+}
+body.xa-tags #xa-doc [data-xa-n]::before { content: "‹" attr(data-xa-n) "›"; }
+body.xa-tags #xa-doc [data-xa-n]::after { content: "‹/" attr(data-xa-n) "›"; }
+body.xa-tags #xa-doc [data-xa-n]:empty::before { content: "‹" attr(data-xa-n) "/›"; }
+body.xa-tags #xa-doc [data-xa-n]:empty::after { content: none; }
+
+[hidden] { display: none !important; }

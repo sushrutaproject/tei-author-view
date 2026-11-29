@@ -1,0 +1,115 @@
+/* TEI Author View — built-in stylesheet.
+   Selectors are plain XML element names. Your own stylesheets (setting
+   teiAuthor.stylesheets, or <?xml-stylesheet type="text/css" href="…"?>)
+   are loaded after this one and override it. */
+
+/* ---------- blocks ---------- */
+TEI, teiCorpus, text, front, body, back, group, div, div1, div2, div3, div4, div5,
+p, ab, lg, l, head, trailer, standOff, listBibl, list, item, sp, speaker,
+opener, closer, dateline, salute, signed, byline, argument, epigraph, docTitle, titlePage,
+titlePart, docAuthor, docImprint, fw, castList, listWit, witness, listApp,
+teiHeader, fileDesc, titleStmt, editionStmt, publicationStmt, seriesStmt, notesStmt, sourceDesc,
+encodingDesc, profileDesc, revisionDesc, msDesc, msIdentifier, msContents, msItem, physDesc,
+history, projectDesc, editorialDecl, langUsage, change, respStmt { display: block; }
+
+text { margin-top: 1em; }
+div { margin: 1em 0; }
+div > head, head { font-weight: bold; font-size: 1.25em; margin: .8em 0 .4em; }
+div div > head { font-size: 1.1em; }
+p, ab { margin: .5em 0; }
+
+lg { margin: .7em 0; padding-left: .5em; border-left: 2px solid var(--vscode-editorIndentGuide-background, #8883); position: relative; }
+l { margin: 0; padding-left: 1.5em; text-indent: -1.5em; }
+lg[xml\:id]::before, div[xml\:id] > head::after {
+  content: attr(xml\:id);
+  float: right; margin-left: 1em;
+  font-family: var(--vscode-font-family); font-size: .65em; font-weight: normal;
+  color: var(--vscode-descriptionForeground, #888);
+}
+trailer { color: var(--vscode-descriptionForeground, #777); font-size: .88em; }
+label { font-family: var(--vscode-font-family); font-size: .78em; color: var(--vscode-descriptionForeground, #777);
+  background: var(--vscode-textBlockQuote-background, #8881); border-radius: 3px; padding: 0 4px; }
+
+/* ---------- milestones and empty elements ---------- */
+caesura::before {
+  content: "caesura";
+  font-family: var(--vscode-font-family); font-size: .7em; letter-spacing: .02em;
+  color: var(--vscode-descriptionForeground, #888);
+  background: var(--vscode-textBlockQuote-background, #8881);
+  border-radius: 3px; padding: 0 4px; margin: 0 3px; vertical-align: .1em;
+}
+lb::before { content: "↵"; color: var(--vscode-descriptionForeground, #999); font-size: .8em; }
+lb[break="no"]::before { content: "-↵"; }
+pb::before, cb::before, milestone::before {
+  content: "[" attr(unit) " " attr(n) "]";
+  font-family: var(--vscode-font-family); font-size: .7em; color: #fff;
+  background: var(--vscode-textLink-foreground, #36c); border-radius: 3px; padding: 0 4px; margin: 0 2px;
+}
+pb::before { content: "pb " attr(n); }
+cb::before { content: "cb " attr(n); }
+gap::before { content: "[…]"; color: var(--vscode-editorWarning-foreground, #b60); }
+space::before { content: "[ ]"; color: var(--vscode-descriptionForeground, #999); }
+
+/* footnotes (TEI Scholar: <anchor xml:id="X-n1"/> + <note target="#X-n1">) */
+anchor::after { content: "⚓"; font-size: .6em; vertical-align: super; color: var(--vscode-descriptionForeground, #999); }
+anchor[data-xa-fn]::after {
+  content: attr(data-xa-fn); font-family: var(--vscode-font-family); font-size: .65em; font-weight: bold;
+  vertical-align: super; color: var(--vscode-textLink-foreground, #36c); cursor: pointer; padding: 0 1px;
+}
+note { display: block; font-size: .9em; margin: .3em 0 .3em 1.5em; padding-left: .6em;
+  border-left: 2px solid var(--vscode-textLink-foreground, #36c8); }
+note[data-xa-fn]::before {
+  content: attr(data-xa-fn) ". "; font-family: var(--vscode-font-family); font-weight: bold;
+  color: var(--vscode-textLink-foreground, #36c); cursor: pointer;
+}
+standOff { margin-top: 2em; padding-top: .5em; border-top: 1px solid var(--vscode-panel-border, #8885); }
+standOff::before { content: "standOff " attr(type); display: block; font-family: var(--vscode-font-family);
+  font-size: .75em; text-transform: uppercase; letter-spacing: .08em; color: var(--vscode-descriptionForeground, #888); }
+
+/* ---------- text-critical and inline ---------- */
+foreign, term, title, mentioned, soCalled { font-style: italic; }
+hi[rend~="italic"], hi[rend~="it"] { font-style: italic; }
+hi[rend~="bold"], hi[rend~="b"] { font-weight: bold; }
+hi[rend~="sup"], hi[rend~="superscript"], sup { vertical-align: super; font-size: .75em; }
+hi[rend~="sub"], hi[rend~="subscript"], sub { vertical-align: sub; font-size: .75em; }
+hi[rend~="underline"] { text-decoration: underline; }
+del { text-decoration: line-through; color: var(--vscode-gitDecoration-deletedResourceForeground, #c33); }
+add { color: var(--vscode-gitDecoration-addedResourceForeground, #393); }
+add::before { content: "⸌"; } add::after { content: "⸍"; }
+unclear { text-decoration: underline dotted; }
+supplied::before { content: "⟨"; } supplied::after { content: "⟩"; }
+surplus::before { content: "{"; } surplus::after { content: "}"; }
+sic { text-decoration: underline wavy var(--vscode-editorWarning-foreground, #c80); }
+corr::before { content: "⌜"; } corr::after { content: "⌝"; }
+choice > sic + corr, choice > orig + reg { margin-left: .2em; }
+app { background: var(--vscode-editor-findMatchHighlightBackground, #fd03); }
+rdg, rdgGrp { font-size: .85em; color: var(--vscode-descriptionForeground, #777); }
+rdg::before { content: " ] " attr(wit) ": "; font-family: var(--vscode-font-family); font-size: .8em; }
+ref, ptr { color: var(--vscode-textLink-foreground, #36c); }
+ptr::before { content: "→" attr(target); }
+q::before, quote[rend="inline"]::before { content: "“"; } q::after, quote[rend="inline"]::after { content: "”"; }
+quote { display: block; margin: .5em 2em; }
+cit > quote { display: inline; margin: 0; }
+persName, placeName, name, orgName { border-bottom: 1px solid var(--vscode-textLink-foreground, #36c5); }
+num, date, measure { }
+
+/* ---------- lists and tables ---------- */
+list { margin: .5em 0 .5em 1.5em; }
+list > item { display: list-item; list-style: disc; }
+list[type="ordered"] > item, list[rend="numbered"] > item { list-style: decimal; }
+table { display: table; border-collapse: collapse; margin: .5em 0; }
+row { display: table-row; }
+cell { display: table-cell; border: 1px solid #8885; padding: 2px 6px; }
+listBibl > bibl, listBibl > biblStruct { display: block; margin: .2em 0 .2em 1.5em; text-indent: -1.5em; }
+
+/* ---------- header: small and quiet ---------- */
+teiHeader {
+  font-family: var(--vscode-font-family); font-size: .8em; line-height: 1.4;
+  color: var(--vscode-descriptionForeground, #777);
+  border: 1px solid var(--vscode-panel-border, #8884); border-radius: 4px;
+  padding: .4em .8em; margin-bottom: 1.5em;
+}
+teiHeader::before { content: "TEI header"; display: block; font-weight: bold; text-transform: uppercase; letter-spacing: .08em; font-size: .85em; margin-bottom: .3em; }
+teiHeader title { font-style: normal; font-weight: bold; }
+teiHeader * { margin-top: 0; margin-bottom: 0; }
+teiHeader p { margin: .2em 0; }
