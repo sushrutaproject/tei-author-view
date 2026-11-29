@@ -2,15 +2,17 @@
   "name": "tei-author-view",
   "displayName": "TEI Author View",
   "description": "A word-processor-like view of TEI/XML files, styled with CSS (like oXygen's Author mode). Edit the text while the tags stay safe; click anywhere to see the element path.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "tei-scholar",
   "license": "MIT",
+  "icon": "media/icon.png",
   "author": "Dominik Wujastyk",
   "homepage": "https://github.com/sushrutaproject/tei-author-view",
   "repository": {
     "type": "git",
     "url": "https://github.com/sushrutaproject/tei-author-view"
   },
+  "galleryBanner": { "color": "#1E2430", "theme": "dark" },
   "engines": {
     "vscode": "^1.85.0"
   },

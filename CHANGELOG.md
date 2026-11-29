@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+- Icon: markup and page, split on the diagonal.
+
 ## 0.1.1 — 2026-11-29
 
 - Published on Open VSX, so VSCodium installs and updates it from the

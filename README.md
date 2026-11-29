@@ -8,7 +8,7 @@ cannot be damaged, and the XML file keeps its own indentation and line breaks.
 
 It works on its own, and alongside [TEI Scholar](https://github.com/sushrutaproject/TEI-scholar-Codium-plugin).
 
-*Version 0.1.1, 29 November 2026. Specified by Dominik Wujastyk; the program was
+*Version 0.1.2, 29 November 2026. Specified by Dominik Wujastyk; the program was
 vibe-coded by Claude Opus 5.5 (Anthropic).*
 
 ![The XML source (left) and the same verses in the Author view (right)](images/author-view-screenshot.png)
