@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 — 2026-11-28
+## 0.1.1 — 2026-11-29
 
 - Published on Open VSX, so VSCodium installs and updates it from the
   Extensions view.
