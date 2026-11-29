@@ -1,0 +1,54 @@
+# GitHub Pages settings for sushrutaproject.github.io/tei-author-view
+# The web page is README.md, shown with _layouts/default.html and
+# assets/css/site.css in the style of the Suśruta Project websites
+# (the same files as TEI-scholar-Codium-plugin).
+title: TEI Author View
+description: A word-processor-like view of TEI/XML files in VSCodium and VS Code, styled with CSS
+lang: en
+repo: sushrutaproject/tei-author-view
+licence: "Released under the MIT licence."
+
+plugins:
+  - jekyll-seo-tag
+
+# The shared Suśruta Project menu (as in sushrutaproject.github.io/_data/navigation.yml)
+project_nav:
+  - title: Home
+    url: https://sushrutaproject.github.io/
+  - title: Translation
+    url: https://github.com/sushrutaproject1/Sushrutasamhita_Saktumiva1/raw/main/translation/incremental_SS_Translation.pdf?raw=true
+  - title: Edition
+    url: https://sushrutaproject1.github.io/Sushrutasamhita_Saktumiva2/
+  - title: Project 1
+    url: https://sushrutaproject1.github.io/
+  - title: Project 2
+    url: https://sushrutaproject2.github.io/
+  - title: Blog
+    url: https://sushrutaproject2.github.io/blog/
+
+# This extension's own links
+tool_nav:
+  - title: Overview
+    url: /
+  - title: Install
+    url: /#install
+  - title: Changes
+    url: /CHANGELOG.html
+  - title: Open VSX
+    url: https://open-vsx.org/extension/wujastyk/tei-author-view
+  - title: GitHub
+    url: https://github.com/sushrutaproject/tei-author-view
+
+# Program sources: not part of the website
+exclude:
+  - src
+  - test
+  - dist
+  - media
+  - node_modules
+  - package.json
+  - package-lock.json
+  - tsconfig.json
+  - "*.vsix"
+  - "*.zip"
+  - LICENSE

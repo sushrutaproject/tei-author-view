@@ -6,3 +6,7 @@ tsconfig.json
 .gitignore
 images/**
 .github/**
+_layouts/**
+assets/**
+_config.yml
+_site/**
