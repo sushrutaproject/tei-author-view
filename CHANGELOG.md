@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-11-28
+
+- Published on Open VSX, so VSCodium installs and updates it from the
+  Extensions view.
+- README: screenshot; install instructions.
+
 ## 0.1.0 — 2026-11-28
 
 First version, specified by Dominik Wujastyk and vibe-coded by Claude Opus 5.5.
