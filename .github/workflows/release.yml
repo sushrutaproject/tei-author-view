@@ -1,0 +1,70 @@
+# When a GitHub release is published (tag vX.Y.Z), build the extension,
+# attach the .vsix to the release, and publish it on Open VSX so that
+# VSCodium users get it through the Extensions view and automatic updates.
+#
+# One-time setup: add a repository secret OVSX_PAT holding an Open VSX
+# access token (open-vsx.org → Settings → Access Tokens).
+# The job can also be started by hand (Actions → Release → Run workflow)
+# for an existing tag.
+
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and publish (e.g. v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - name: Check that package.json matches the tag
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if [ "v$v" != "$TAG" ]; then
+            echo "::error::package.json says $v but the release tag is $TAG"
+            exit 1
+          fi
+
+      - name: Test and build the .vsix
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+          npx vsce package --no-dependencies
+
+      - name: Attach the .vsix to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" *.vsix --clobber
+
+      - name: Publish on Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "::warning::No OVSX_PAT secret: skipping Open VSX."
+            exit 0
+          fi
+          ns=$(node -p "require('./package.json').publisher")
+          npx --yes ovsx create-namespace "$ns" -p "$OVSX_PAT" || echo "namespace $ns already exists"
+          npx --yes ovsx publish *.vsix -p "$OVSX_PAT"
