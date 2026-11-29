@@ -11,6 +11,8 @@ It works on its own, and alongside [TEI Scholar](https://github.com/sushrutaproj
 *Version 0.1.0, 28 November 2026. Specified by Dominik Wujastyk; the program was
 vibe-coded by Claude Opus 5.5 (Anthropic).*
 
+![image-20261128184030569](/home/dom/Dropbox/git-repositories/tei-author-view/media/image-20261128184030569.png)
+
 ## Install
 
 Download the latest `tei-author-view-X.Y.Z.vsix` from [Releases](https://github.com/sushrutaproject/tei-author-view/releases), then in VSCodium (or VS Code): **Extensions** view → **⋯** menu → **Install from VSIX…** → choose the downloaded file.
