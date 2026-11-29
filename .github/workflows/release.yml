@@ -61,10 +61,14 @@ jobs:
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
+          # tolerate stray spaces or a line break pasted with the token
+          OVSX_PAT=$(printf '%s' "$OVSX_PAT" | tr -d '[:space:]')
           if [ -z "$OVSX_PAT" ]; then
             echo "::warning::No OVSX_PAT secret: skipping Open VSX."
             exit 0
           fi
           ns=$(node -p "require('./package.json').publisher")
-          npx --yes ovsx create-namespace "$ns" -p "$OVSX_PAT" || echo "namespace $ns already exists"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://open-vsx.org/api/$ns")" = 404 ]; then
+            npx --yes ovsx create-namespace "$ns" -p "$OVSX_PAT"
+          fi
           npx --yes ovsx publish *.vsix -p "$OVSX_PAT"
