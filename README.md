@@ -13,7 +13,7 @@ vibe-coded by Claude Opus 5.5 (Anthropic).*
 
 ## Install
 
-**Extensions** view → **⋯** menu → **Install from VSIX…** → choose `tei-author-view-0.1.0.vsix`.
+Download the latest `tei-author-view-X.Y.Z.vsix` from [Releases](https://github.com/sushrutaproject/tei-author-view/releases), then in VSCodium (or VS Code): **Extensions** view → **⋯** menu → **Install from VSIX…** → choose the downloaded file.
 
 ## Use
 
@@ -91,7 +91,7 @@ npm install
 npm test                         # parser and edit-mapping tests
 PW=<path to playwright> npx tsx test/view.e2e.ts   # typing tests in Chrome
 xvfb-run node test/integration/run.js              # opens the view in real VS Code
-npm run package                  # → tei-author-view-X.Y.Z.vsix
+npm run package                  # → tei-author-view-X.Y.Z.vsix (attach it to a GitHub release; it is not committed)
 ```
 
 ## Credits
