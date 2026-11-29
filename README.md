@@ -1,14 +1,14 @@
 # TEI Author View
 
-A word-processor-like view of TEI and other XML files for VS Code and VSCodium,
-similar to the **Author** mode of oXygen XML. The document is rendered with CSS:
+A tag-free, word-processor-like view of TEI and other XML files for VS Code and VSCodium. 
+The document is rendered with CSS:
 verses as verses, headings as headings, `<caesura/>`, page breaks and footnote
 anchors as small labels. You type in the text as in a word processor. The tags
 cannot be damaged, and the XML file keeps its own indentation and line breaks.
 
 It works on its own, and alongside [TEI Scholar](https://github.com/sushrutaproject/TEI-scholar-Codium-plugin).
 
-*Version 0.1.1, 28 November 2026. Specified by Dominik Wujastyk; the program was
+*Version 0.1.0, 28 November 2026. Specified by Dominik Wujastyk; the program was
 vibe-coded by Claude Opus 5.5 (Anthropic).*
 
 ![The XML source (left) and the same verses in the Author view (right)](images/author-view-screenshot.png)
@@ -17,14 +17,7 @@ vibe-coded by Claude Opus 5.5 (Anthropic).*
 
 ## Install
 
-**VSCodium:** in the **Extensions** view, search for **TEI Author View** and click
-**Install**. It comes from [Open VSX](https://open-vsx.org/extension/tei-scholar/tei-author-view),
-and VSCodium updates it automatically when a new version is published.
-
-**By hand (or in VS Code):** download the latest `tei-author-view-X.Y.Z.vsix` from
-[Releases](https://github.com/sushrutaproject/tei-author-view/releases), then
-**Extensions** view → **⋯** menu → **Install from VSIX…** → choose the file.
-A copy installed this way is not updated automatically.
+Download the latest `tei-author-view-X.Y.Z.vsix` from [Releases](https://github.com/sushrutaproject/tei-author-view/releases), then in VSCodium (or VS Code): **Extensions** view → **⋯** menu → **Install from VSIX…** → choose the downloaded file.
 
 ## Use
 
@@ -62,7 +55,7 @@ own CSS files after it, in either of two ways:
 
 1. **Setting** `teiAuthor.stylesheets`, e.g. `["~/tei/susruta.css"]`
    (relative paths are taken from the XML file's folder).
-2. **In the document**, as oXygen does:
+2. **In the document**:
    `<?xml-stylesheet type="text/css" href="susruta.css"?>`
 
 Selectors are the XML element and attribute names:
@@ -77,8 +70,9 @@ seg[type="commentary"] { font-size: .9em; color: #555; }
 ```
 
 `attr()` works, e.g. `pb::before { content: "[" attr(n) "]"; }`. For `xml:id`
-write `[xml\:id]` / `attr(xml\:id)`. oXygen stylesheets can be reused in part:
-plain CSS works, oXygen's own `oxy_…` functions do not. After editing a
+write `[xml\:id]` / `attr(xml\:id)`. 
+[oXygenxml stylesheets](https://www.oxygenxml.com/xml_editor/xslt_documentation.html) can be reused in part:
+plain CSS works, oXygenxml's own `oxy_…` functions do not. After editing a
 stylesheet, press the ↻ button to reload it.
 
 Settings for the font (`teiAuthor.fontFamily`, `fontSize`, `lineHeight`), the
@@ -102,19 +96,13 @@ npm install
 npm test                         # parser and edit-mapping tests
 PW=<path to playwright> npx tsx test/view.e2e.ts   # typing tests in Chrome
 xvfb-run node test/integration/run.js              # opens the view in real VS Code
-npm run package                  # → tei-author-view-X.Y.Z.vsix (not committed)
+npm run package                  # → tei-author-view-X.Y.Z.vsix (attach it to a GitHub release; it is not committed)
 ```
-
-**Releasing a new version:** raise `version` in `package.json`, update
-`CHANGELOG.md`, commit and push, then publish a GitHub release with the tag
-`vX.Y.Z`. The *Release* workflow builds and tests the extension, attaches the
-`.vsix` to the release and publishes it on Open VSX (it needs the repository
-secret `OVSX_PAT`, an Open VSX access token).
 
 ## Credits
 
 Specified by Dominik Wujastyk (University of Alberta), 28 November 2026, for
-transcription work on the Suśruta Project. The code was vibe-coded by
+transcription work on the [Suśruta Project](http://sushrutaproject.github.io). The code was vibe-coded by
 Claude Opus 5.5 (Anthropic) to that specification.
 
 ## Licence
